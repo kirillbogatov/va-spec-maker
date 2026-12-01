@@ -1,0 +1,44 @@
+{
+  "/api/projects/{id}/branches/{branchId}": {
+    "delete": {
+      "summary": "DELETE /api/projects/{id}/branches/{branchId}",
+      "tags": [
+        "Проекты"
+      ],
+      "description": "Удаляет ветку вместе с содержимым. Последнюю ветку удалить нельзя. Если удалена основная ветка, основной становится ближайшая по идентификатору.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта (любой из веток).",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        {
+          "name": "branchId",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта-ветки.",
+          "schema": {
+            "type": "integer",
+            "example": 2
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Ветка удалена, тело ответа пусто."
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

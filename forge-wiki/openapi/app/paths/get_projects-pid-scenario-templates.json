@@ -1,0 +1,74 @@
+{
+  "/api/projects/{pid}/scenario-templates": {
+    "get": {
+      "summary": "GET /api/projects/{pid}/scenario-templates",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Список шаблонов сценариев проекта (сценарии с признаком шаблона) по возрастанию идентификатора.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Список шаблонов.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "description": "Шаблоны сценариев.",
+                "items": {
+                  "type": "object",
+                  "description": "Шаблон сценария в списке.",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Идентификатор сценария-шаблона.",
+                      "example": 7
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Название.",
+                      "example": "Типовой диалог"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Описание.",
+                      "example": ""
+                    },
+                    "step_count": {
+                      "type": "integer",
+                      "description": "Число строк переходов, кроме ошибок.",
+                      "example": 3
+                    },
+                    "pending_change_count": {
+                      "type": "integer",
+                      "description": "Число непросмотренных и неразрешённых изменений словарей, затронувших шаблон.",
+                      "example": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "step_count",
+                    "pending_change_count"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

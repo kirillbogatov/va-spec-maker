@@ -1,0 +1,148 @@
+{
+  "/api/scenarios/{id}/changes": {
+    "put": {
+      "summary": "PUT /api/scenarios/{id}/changes",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Отмечает изменения проверенными или не проверенными (reviewed) либо снимает их с учёта (resolved: true). Одно из двух полей обязательно.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор сценария.",
+          "schema": {
+            "type": "integer",
+            "example": 3
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Отметка изменений.",
+              "properties": {
+                "change_ids": {
+                  "type": "array",
+                  "description": "Идентификаторы событий.",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "reviewed": {
+                  "type": "boolean",
+                  "description": "true — проверено, false — снять отметку.",
+                  "example": true
+                },
+                "resolved": {
+                  "type": "boolean",
+                  "description": "true — снять изменения с учёта (они исчезают из списка).",
+                  "example": false
+                }
+              },
+              "required": [
+                "change_ids"
+              ]
+            },
+            "example": {
+              "change_ids": [
+                5,
+                6
+              ],
+              "reviewed": true
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Обновлённый список изменений.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Неразрешённые изменения сценария.",
+                "properties": {
+                  "needs_export": {
+                    "type": "boolean",
+                    "description": "Есть ли неразрешённые изменения: true, если список changes не пуст.",
+                    "example": true
+                  },
+                  "changes": {
+                    "type": "array",
+                    "description": "Изменения по возрастанию времени.",
+                    "items": {
+                      "type": "object",
+                      "description": "Изменение словарей, затронувшее сценарий.",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "Идентификатор события.",
+                          "example": 5
+                        },
+                        "source_type": {
+                          "type": "string",
+                          "description": "Источник: entity, dependency, intent или prompt.",
+                          "example": "intent"
+                        },
+                        "source_id": {
+                          "type": "integer",
+                          "description": "Идентификатор объекта-источника.",
+                          "example": 9
+                        },
+                        "source_name": {
+                          "type": "string",
+                          "description": "Название объекта.",
+                          "example": "INT_SET_TEMP"
+                        },
+                        "summary": {
+                          "type": "string",
+                          "description": "Краткое описание изменения.",
+                          "example": "Изменены фразы"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "description": "Время события (UTC).",
+                          "example": "2026-11-20 10:15:00"
+                        },
+                        "reviewed_at": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Когда изменение отмечено проверенным; null, если нет.",
+                          "example": "2026-11-21 09:00:00"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "source_type",
+                        "source_id",
+                        "source_name",
+                        "summary",
+                        "created_at",
+                        "reviewed_at"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "needs_export",
+                  "changes"
+                ]
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

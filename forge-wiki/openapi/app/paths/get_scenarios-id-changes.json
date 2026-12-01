@@ -1,0 +1,105 @@
+{
+  "/api/scenarios/{id}/changes": {
+    "get": {
+      "summary": "GET /api/scenarios/{id}/changes",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Неразрешённые изменения словарей, затронувшие сценарий (правка интента, промпта, сущности, зависимости). Автоматической истории сценария нет.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор сценария.",
+          "schema": {
+            "type": "integer",
+            "example": 3
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Список изменений.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Неразрешённые изменения сценария.",
+                "properties": {
+                  "needs_export": {
+                    "type": "boolean",
+                    "description": "Есть ли неразрешённые изменения: true, если список changes не пуст.",
+                    "example": true
+                  },
+                  "changes": {
+                    "type": "array",
+                    "description": "Изменения по возрастанию времени.",
+                    "items": {
+                      "type": "object",
+                      "description": "Изменение словарей, затронувшее сценарий.",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "Идентификатор события.",
+                          "example": 5
+                        },
+                        "source_type": {
+                          "type": "string",
+                          "description": "Источник: entity, dependency, intent или prompt.",
+                          "example": "intent"
+                        },
+                        "source_id": {
+                          "type": "integer",
+                          "description": "Идентификатор объекта-источника.",
+                          "example": 9
+                        },
+                        "source_name": {
+                          "type": "string",
+                          "description": "Название объекта.",
+                          "example": "INT_SET_TEMP"
+                        },
+                        "summary": {
+                          "type": "string",
+                          "description": "Краткое описание изменения.",
+                          "example": "Изменены фразы"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "description": "Время события (UTC).",
+                          "example": "2026-11-20 10:15:00"
+                        },
+                        "reviewed_at": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Когда изменение отмечено проверенным; null, если нет.",
+                          "example": "2026-11-21 09:00:00"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "source_type",
+                        "source_id",
+                        "source_name",
+                        "summary",
+                        "created_at",
+                        "reviewed_at"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "needs_export",
+                  "changes"
+                ]
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

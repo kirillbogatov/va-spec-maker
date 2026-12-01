@@ -1,0 +1,138 @@
+{
+  "/api/response-templates/{id}": {
+    "put": {
+      "summary": "PUT /api/response-templates/{id}",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Заменяет название и ответы шаблона. Уже созданные из шаблона промпты не меняются.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор шаблона ответа.",
+          "schema": {
+            "type": "integer",
+            "example": 4
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Параметры шаблона ответа.",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Название; непустое, уникально в проекте.",
+                  "example": "Подтверждение"
+                },
+                "full_answers": {
+                  "type": "array",
+                  "description": "Полные ответы; пустые строки отбрасываются.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "short_answers": {
+                  "type": "array",
+                  "description": "Короткие ответы; при выключенном разделении ответов (настройки промптов) объединяются с полными.",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "example": {
+              "name": "Подтверждение",
+              "full_answers": [
+                "Готово, выполняю."
+              ],
+              "short_answers": [
+                "Готово."
+              ]
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Шаблон обновлён.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Шаблон ответа промпта.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор шаблона.",
+                    "example": 4
+                  },
+                  "project_id": {
+                    "type": "integer",
+                    "description": "Идентификатор проекта.",
+                    "example": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название шаблона, уникально в проекте.",
+                    "example": "Подтверждение"
+                  },
+                  "full_answers": {
+                    "type": "array",
+                    "description": "Полные ответы.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "short_answers": {
+                    "type": "array",
+                    "description": "Короткие ответы.",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "project_id",
+                  "name",
+                  "full_answers",
+                  "short_answers"
+                ]
+              },
+              "example": {
+                "id": 4,
+                "project_id": 1,
+                "name": "Подтверждение",
+                "full_answers": [
+                  "Готово, выполняю."
+                ],
+                "short_answers": [
+                  "Готово."
+                ]
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "409": {
+          "$ref": "#/components/responses/Conflict"
+        }
+      }
+    }
+  }
+}

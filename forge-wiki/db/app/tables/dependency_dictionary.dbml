@@ -3,6 +3,7 @@ Table dependency_dictionary {
   project_id integer [not null, ref: > projects.id, delete: cascade]
   name text [not null]
   "values" text [not null, default: '[]']
+  description text [not null, default: '']
 
   indexes {
     (project_id, name) [unique]

@@ -21,9 +21,14 @@
           "name": "format",
           "in": "query",
           "required": true,
-          "description": "Формат: md или docx",
+          "description": "Формат: md, docx или json (машиночитаемая спецификация .spec.json, FR-51).",
           "schema": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "md",
+              "docx",
+              "json"
+            ]
           },
           "example": "docx"
         },

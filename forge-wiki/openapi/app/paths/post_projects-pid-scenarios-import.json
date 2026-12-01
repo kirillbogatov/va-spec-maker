@@ -1,0 +1,92 @@
+{
+  "/api/projects/{pid}/scenarios/import": {
+    "post": {
+      "summary": "POST /api/projects/{pid}/scenarios/import",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Импортирует один сценарий из JSON-копии проекта вместе с нужными объектами словарей; существующие одноимённые объекты переиспользуются.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Параметры импорта.",
+              "properties": {
+                "dump": {
+                  "type": "object",
+                  "description": "Содержимое JSON-копии проекта (формат GET /api/projects/{id}/dump)."
+                },
+                "scenario_id": {
+                  "type": "integer",
+                  "description": "Идентификатор сценария в копии.",
+                  "example": 3
+                }
+              },
+              "required": [
+                "dump",
+                "scenario_id"
+              ]
+            },
+            "example": {
+              "dump": {},
+              "scenario_id": 3
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Сценарий импортирован.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Сценарий.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор сценария.",
+                    "example": 12
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название.",
+                    "example": "Установка температуры"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              "example": {
+                "id": 12,
+                "name": "Установка температуры"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

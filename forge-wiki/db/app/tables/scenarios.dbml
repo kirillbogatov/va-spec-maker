@@ -4,6 +4,8 @@ Table scenarios {
   name text [not null]
   description text [not null, default: '']
   layout text [not null, default: '{}']
+  custom_sections text [not null, default: '[]', note: 'JSON-массив произвольных разделов сценария.']
+  is_template integer [not null, default: 0, note: '1 — шаблон сценария: не входит в обычный список и экспорт проекта.']
 
   Note: 'Сценарий проекта; layout устарел и не используется, положение узлов хранится во вкладках.'
 }

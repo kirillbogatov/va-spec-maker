@@ -1,0 +1,86 @@
+{
+  "/api/projects/{id}/branches": {
+    "get": {
+      "summary": "GET /api/projects/{id}/branches",
+      "tags": [
+        "Проекты"
+      ],
+      "description": "Ветки проекта: основная первой, остальные по названию без учёта регистра. Если проекта нет, возвращает 404.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта (любой из веток).",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Список веток.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "description": "Ветки группы.",
+                "items": {
+                  "type": "object",
+                  "description": "Ветка проекта.",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Идентификатор проекта-ветки.",
+                      "example": 2
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Название проекта (общее для всех веток).",
+                      "example": "Умный дом"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Описание проекта.",
+                      "example": ""
+                    },
+                    "branch_group_id": {
+                      "type": "integer",
+                      "description": "Идентификатор группы веток; равен идентификатору первой ветки.",
+                      "example": 1
+                    },
+                    "branch_name": {
+                      "type": "string",
+                      "description": "Название ветки, уникально в группе без учёта регистра.",
+                      "example": "feature-x"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "branch_group_id",
+                    "branch_name"
+                  ]
+                }
+              },
+              "example": [
+                {
+                  "id": 2,
+                  "name": "Умный дом",
+                  "description": "",
+                  "branch_group_id": 1,
+                  "branch_name": "feature-x"
+                }
+              ]
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

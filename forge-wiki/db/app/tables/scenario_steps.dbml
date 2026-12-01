@@ -12,6 +12,7 @@ Table scenario_steps {
   conditions text [not null, default: '[]']
   cond_mode cond_mode [not null, default: 'all']
   prompt_id integer [ref: > prompts.id, delete: set null]
+  match_any_intent integer [not null, default: 0, note: '1 — строка срабатывает на любой интент.']
   system_action text [not null, default: '']
   next_states text [not null, default: '']
 

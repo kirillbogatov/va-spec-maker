@@ -1,0 +1,7 @@
+Table prompt_settings {
+  id integer [pk]
+  project_id integer [not null, unique, ref: > projects.id, delete: cascade]
+  split_answers integer [not null, default: 0, note: '1 — полные и короткие ответы раздельно; 0 или нет строки — короткие объединены с полными.']
+
+  Note: 'Настройки промптов проекта.'
+}

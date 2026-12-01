@@ -1,0 +1,117 @@
+{
+  "/api/projects/{id}/branches/{branchId}": {
+    "patch": {
+      "summary": "PATCH /api/projects/{id}/branches/{branchId}",
+      "tags": [
+        "Проекты"
+      ],
+      "description": "Переименовывает ветку. Ветка должна принадлежать той же группе, что и проект из пути.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта (любой из веток).",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        {
+          "name": "branchId",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта-ветки.",
+          "schema": {
+            "type": "integer",
+            "example": 2
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Параметры ветки.",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Название ветки; непустое, уникально в группе веток без учёта регистра.",
+                  "example": "feature-x"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "example": {
+              "name": "feature-x"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Ветка переименована.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Ветка проекта.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор проекта-ветки.",
+                    "example": 2
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название проекта (общее для всех веток).",
+                    "example": "Умный дом"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Описание проекта.",
+                    "example": ""
+                  },
+                  "branch_group_id": {
+                    "type": "integer",
+                    "description": "Идентификатор группы веток; равен идентификатору первой ветки.",
+                    "example": 1
+                  },
+                  "branch_name": {
+                    "type": "string",
+                    "description": "Название ветки, уникально в группе без учёта регистра.",
+                    "example": "feature-x"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "description",
+                  "branch_group_id",
+                  "branch_name"
+                ]
+              },
+              "example": {
+                "id": 2,
+                "name": "Умный дом",
+                "description": "",
+                "branch_group_id": 1,
+                "branch_name": "feature-x"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

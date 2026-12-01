@@ -65,7 +65,8 @@
       "description": "Проекты: Список проектов; спека — ED-01-01-BE/FE в ED-Редактор.",
       "realizesFR": [
         "FR-1",
-        "FR-2"
+        "FR-2",
+        "FR-52"
       ],
       "realizesCAP": [
         "CAP-1"
@@ -243,6 +244,141 @@
       ],
       "dependsOn": [],
       "priority": 1
+    },
+    {
+      "id": "ED-01-08",
+      "phase": "platform",
+      "title": "Список веток проекта",
+      "description": "Список веток проекта: GET /api/projects/{id}/branches. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-53"
+      ],
+      "realizesCAP": [
+        "CAP-1"
+      ],
+      "docs": [
+        "ED-Редактор/ED-01. Проекты/ED-01-08. Список веток проекта/ED-01-08-BE. Список веток проекта.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-08. Список веток проекта/ED-01-08-FE. Список веток проекта.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-08. Список веток проекта/ED-01-08-QA. Список веток проекта.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/projects/{id}/branches отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-53 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-01-01"
+      ],
+      "priority": 6
+    },
+    {
+      "id": "ED-01-09",
+      "phase": "platform",
+      "title": "Создать ветку",
+      "description": "Создать ветку: POST /api/projects/{id}/branches. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-53"
+      ],
+      "realizesCAP": [
+        "CAP-1"
+      ],
+      "docs": [
+        "ED-Редактор/ED-01. Проекты/ED-01-09. Создать ветку/ED-01-09-BE. Создать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-09. Создать ветку/ED-01-09-FE. Создать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-09. Создать ветку/ED-01-09-QA. Создать ветку.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "POST /api/projects/{id}/branches отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-53 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-01-08"
+      ],
+      "priority": 7
+    },
+    {
+      "id": "ED-01-10",
+      "phase": "platform",
+      "title": "Клонировать ветку",
+      "description": "Клонировать ветку: POST /api/projects/{id}/branches/clone. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-53"
+      ],
+      "realizesCAP": [
+        "CAP-1"
+      ],
+      "docs": [
+        "ED-Редактор/ED-01. Проекты/ED-01-10. Клонировать ветку/ED-01-10-BE. Клонировать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-10. Клонировать ветку/ED-01-10-FE. Клонировать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-10. Клонировать ветку/ED-01-10-QA. Клонировать ветку.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "POST /api/projects/{id}/branches/clone отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-53 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-01-08"
+      ],
+      "priority": 8
+    },
+    {
+      "id": "ED-01-11",
+      "phase": "platform",
+      "title": "Переименовать ветку",
+      "description": "Переименовать ветку: PATCH /api/projects/{id}/branches/{branchId}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-53"
+      ],
+      "realizesCAP": [
+        "CAP-1"
+      ],
+      "docs": [
+        "ED-Редактор/ED-01. Проекты/ED-01-11. Переименовать ветку/ED-01-11-BE. Переименовать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-11. Переименовать ветку/ED-01-11-FE. Переименовать ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-11. Переименовать ветку/ED-01-11-QA. Переименовать ветку.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "PATCH /api/projects/{id}/branches/{branchId} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-53 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-01-08"
+      ],
+      "priority": 9
+    },
+    {
+      "id": "ED-01-12",
+      "phase": "platform",
+      "title": "Удалить ветку",
+      "description": "Удалить ветку: DELETE /api/projects/{id}/branches/{branchId}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-53"
+      ],
+      "realizesCAP": [
+        "CAP-1"
+      ],
+      "docs": [
+        "ED-Редактор/ED-01. Проекты/ED-01-12. Удалить ветку/ED-01-12-BE. Удалить ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-12. Удалить ветку/ED-01-12-FE. Удалить ветку.md",
+        "ED-Редактор/ED-01. Проекты/ED-01-12. Удалить ветку/ED-01-12-QA. Удалить ветку.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "DELETE /api/projects/{id}/branches/{branchId} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-53 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-01-08"
+      ],
+      "priority": 10
     },
     {
       "id": "ED-02-01",
@@ -679,6 +815,195 @@
         "ED-01-02"
       ],
       "priority": 2
+    },
+    {
+      "id": "ED-04-06",
+      "phase": "dictionary",
+      "title": "Список шаблонов ответов",
+      "description": "Список шаблонов ответов: GET /api/projects/{pid}/response-templates. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-56"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-06. Список шаблонов ответов/ED-04-06-BE. Список шаблонов ответов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-06. Список шаблонов ответов/ED-04-06-FE. Список шаблонов ответов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-06. Список шаблонов ответов/ED-04-06-QA. Список шаблонов ответов.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/projects/{pid}/response-templates отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-56 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-01"
+      ],
+      "priority": 11
+    },
+    {
+      "id": "ED-04-07",
+      "phase": "dictionary",
+      "title": "Создать шаблон ответа",
+      "description": "Создать шаблон ответа: POST /api/projects/{pid}/response-templates. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-56"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-07. Создать шаблон ответа/ED-04-07-BE. Создать шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-07. Создать шаблон ответа/ED-04-07-FE. Создать шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-07. Создать шаблон ответа/ED-04-07-QA. Создать шаблон ответа.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "POST /api/projects/{pid}/response-templates отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-56 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-06"
+      ],
+      "priority": 12
+    },
+    {
+      "id": "ED-04-08",
+      "phase": "dictionary",
+      "title": "Карточка шаблона ответа",
+      "description": "Карточка шаблона ответа: GET /api/response-templates/{id}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-56"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-08. Карточка шаблона ответа/ED-04-08-BE. Карточка шаблона ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-08. Карточка шаблона ответа/ED-04-08-FE. Карточка шаблона ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-08. Карточка шаблона ответа/ED-04-08-QA. Карточка шаблона ответа.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/response-templates/{id} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-56 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-06"
+      ],
+      "priority": 13
+    },
+    {
+      "id": "ED-04-09",
+      "phase": "dictionary",
+      "title": "Обновить шаблон ответа",
+      "description": "Обновить шаблон ответа: PUT /api/response-templates/{id}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-56"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-09. Обновить шаблон ответа/ED-04-09-BE. Обновить шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-09. Обновить шаблон ответа/ED-04-09-FE. Обновить шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-09. Обновить шаблон ответа/ED-04-09-QA. Обновить шаблон ответа.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "PUT /api/response-templates/{id} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-56 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-08"
+      ],
+      "priority": 14
+    },
+    {
+      "id": "ED-04-10",
+      "phase": "dictionary",
+      "title": "Удалить шаблон ответа",
+      "description": "Удалить шаблон ответа: DELETE /api/response-templates/{id}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-56"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-10. Удалить шаблон ответа/ED-04-10-BE. Удалить шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-10. Удалить шаблон ответа/ED-04-10-FE. Удалить шаблон ответа.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-10. Удалить шаблон ответа/ED-04-10-QA. Удалить шаблон ответа.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "DELETE /api/response-templates/{id} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-56 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-06"
+      ],
+      "priority": 15
+    },
+    {
+      "id": "ED-04-11",
+      "phase": "dictionary",
+      "title": "Прочитать настройки промптов",
+      "description": "Прочитать настройки промптов: GET /api/projects/{pid}/prompt-settings. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-60"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-11. Прочитать настройки промптов/ED-04-11-BE. Прочитать настройки промптов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-11. Прочитать настройки промптов/ED-04-11-FE. Прочитать настройки промптов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-11. Прочитать настройки промптов/ED-04-11-QA. Прочитать настройки промптов.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/projects/{pid}/prompt-settings отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-60 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-01"
+      ],
+      "priority": 16
+    },
+    {
+      "id": "ED-04-12",
+      "phase": "dictionary",
+      "title": "Сохранить настройки промптов",
+      "description": "Сохранить настройки промптов: PUT /api/projects/{pid}/prompt-settings. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-60"
+      ],
+      "realizesCAP": [
+        "CAP-4"
+      ],
+      "docs": [
+        "ED-Редактор/ED-04. Промпты/ED-04-12. Сохранить настройки промптов/ED-04-12-BE. Сохранить настройки промптов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-12. Сохранить настройки промптов/ED-04-12-FE. Сохранить настройки промптов.md",
+        "ED-Редактор/ED-04. Промпты/ED-04-12. Сохранить настройки промптов/ED-04-12-QA. Сохранить настройки промптов.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "PUT /api/projects/{pid}/prompt-settings отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-60 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-04-11"
+      ],
+      "priority": 17
     },
     {
       "id": "ED-05-01",
@@ -1427,8 +1752,8 @@
     {
       "id": "ED-07-14",
       "phase": "scenarios",
-      "title": "История сценария",
-      "description": "Сценарии: История сценария; спека — ED-07-14-BE/FE в ED-Редактор.",
+      "title": "Изменения словарей, затрагивающие сценарий",
+      "description": "Сценарии: Изменения словарей, затрагивающие сценарий; GET /api/scenarios/{id}/changes. Заменяет прежнюю автоматическую историю сценария (сверка 2026-12-01).",
       "realizesFR": [
         "FR-39"
       ],
@@ -1436,15 +1761,14 @@
         "CAP-9"
       ],
       "docs": [
-        "ED-Редактор/ED-07. Сценарии/ED-07-14. История сценария/ED-07-14-BE. История сценария.md",
-        "ED-Редактор/ED-07. Сценарии/ED-07-14. История сценария/ED-07-14-FE. История сценария.md",
-        "ED-Редактор/ED-07. Сценарии/ED-07-14. История сценария/ED-07-14-QA. История сценария.md"
+        "ED-Редактор/ED-07. Сценарии/ED-07-14. Изменения словарей, затрагивающие сценарий/ED-07-14-BE. Изменения словарей, затрагивающие сценарий.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-14. Изменения словарей, затрагивающие сценарий/ED-07-14-FE. Изменения словарей, затрагивающие сценарий.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-14. Изменения словарей, затрагивающие сценарий/ED-07-14-QA. Изменения словарей, затрагивающие сценарий.md"
       ],
       "acceptanceCriteria": [
         "Typecheck passes",
-        "GET /api/scenarios/{id}/history отвечает по контракту openapi/app/paths/get_scenarios-id-history.json, ошибки — по реестру openapi/app/errors",
+        "GET /api/scenarios/{id}/changes отвечает по контракту openapi/app/paths/get_scenarios-id-changes.json, ошибки — по реестру openapi/app/errors",
         "Verify in browser",
-        "E2E Playwright test passes for each user story",
         "Выполняется FR-39 (BR-Бизнес требования)"
       ],
       "dependsOn": [
@@ -1456,8 +1780,8 @@
     {
       "id": "ED-07-15",
       "phase": "scenarios",
-      "title": "Очистить историю сценария",
-      "description": "Сценарии: Очистить историю сценария; спека — ED-07-15-BE/FE в ED-Редактор.",
+      "title": "Отметить изменения сценария",
+      "description": "Сценарии: Отметить изменения сценария; PUT /api/scenarios/{id}/changes (сверка 2026-12-01).",
       "realizesFR": [
         "FR-39"
       ],
@@ -1465,17 +1789,18 @@
         "CAP-9"
       ],
       "docs": [
-        "ED-Редактор/ED-07. Сценарии/ED-07-15. Очистить историю сценария/ED-07-15-BE. Очистить историю сценария.md",
-        "ED-Редактор/ED-07. Сценарии/ED-07-15. Очистить историю сценария/ED-07-15-QA. Очистить историю сценария.md"
+        "ED-Редактор/ED-07. Сценарии/ED-07-15. Отметить изменения сценария/ED-07-15-BE. Отметить изменения сценария.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-15. Отметить изменения сценария/ED-07-15-FE. Отметить изменения сценария.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-15. Отметить изменения сценария/ED-07-15-QA. Отметить изменения сценария.md"
       ],
       "acceptanceCriteria": [
         "Typecheck passes",
-        "DELETE /api/scenarios/{id}/history отвечает по контракту openapi/app/paths/delete_scenarios-id-history.json, ошибки — по реестру openapi/app/errors",
+        "PUT /api/scenarios/{id}/changes отвечает по контракту openapi/app/paths/put_scenarios-id-changes.json, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
         "Выполняется FR-39 (BR-Бизнес требования)"
       ],
       "dependsOn": [
-        "ED-01-02",
-        "ED-07-02"
+        "ED-07-14"
       ],
       "priority": 3
     },
@@ -1535,6 +1860,116 @@
       "priority": 3
     },
     {
+      "id": "ED-07-18",
+      "phase": "scenarios",
+      "title": "Список шаблонов сценариев",
+      "description": "Список шаблонов сценариев: GET /api/projects/{pid}/scenario-templates. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-58"
+      ],
+      "realizesCAP": [
+        "CAP-7"
+      ],
+      "docs": [
+        "ED-Редактор/ED-07. Сценарии/ED-07-18. Список шаблонов сценариев/ED-07-18-BE. Список шаблонов сценариев.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-18. Список шаблонов сценариев/ED-07-18-FE. Список шаблонов сценариев.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-18. Список шаблонов сценариев/ED-07-18-QA. Список шаблонов сценариев.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/projects/{pid}/scenario-templates отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-58 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-07-01"
+      ],
+      "priority": 18
+    },
+    {
+      "id": "ED-07-19",
+      "phase": "scenarios",
+      "title": "Создать шаблон сценария",
+      "description": "Создать шаблон сценария: POST /api/projects/{pid}/scenario-templates. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-58"
+      ],
+      "realizesCAP": [
+        "CAP-7"
+      ],
+      "docs": [
+        "ED-Редактор/ED-07. Сценарии/ED-07-19. Создать шаблон сценария/ED-07-19-BE. Создать шаблон сценария.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-19. Создать шаблон сценария/ED-07-19-FE. Создать шаблон сценария.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-19. Создать шаблон сценария/ED-07-19-QA. Создать шаблон сценария.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "POST /api/projects/{pid}/scenario-templates отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-58 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-07-18"
+      ],
+      "priority": 19
+    },
+    {
+      "id": "ED-07-20",
+      "phase": "scenarios",
+      "title": "Импортировать сценарий из JSON",
+      "description": "Импортировать сценарий из JSON: POST /api/projects/{pid}/scenarios/import. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-59"
+      ],
+      "realizesCAP": [
+        "CAP-11"
+      ],
+      "docs": [
+        "ED-Редактор/ED-07. Сценарии/ED-07-20. Импортировать сценарий из JSON/ED-07-20-BE. Импортировать сценарий из JSON.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-20. Импортировать сценарий из JSON/ED-07-20-FE. Импортировать сценарий из JSON.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-20. Импортировать сценарий из JSON/ED-07-20-QA. Импортировать сценарий из JSON.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "POST /api/projects/{pid}/scenarios/import отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-59 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-07-01",
+        "ED-01-07"
+      ],
+      "priority": 20
+    },
+    {
+      "id": "ED-07-21",
+      "phase": "scenarios",
+      "title": "Скопировать сценарий в другую ветку",
+      "description": "Скопировать сценарий в другую ветку: PUT /api/scenarios/{sourceId}/copy-to/{targetId}. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-59"
+      ],
+      "realizesCAP": [
+        "CAP-11"
+      ],
+      "docs": [
+        "ED-Редактор/ED-07. Сценарии/ED-07-21. Скопировать сценарий в другую ветку/ED-07-21-BE. Скопировать сценарий в другую ветку.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-21. Скопировать сценарий в другую ветку/ED-07-21-FE. Скопировать сценарий в другую ветку.md",
+        "ED-Редактор/ED-07. Сценарии/ED-07-21. Скопировать сценарий в другую ветку/ED-07-21-QA. Скопировать сценарий в другую ветку.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "PUT /api/scenarios/{sourceId}/copy-to/{targetId} отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-59 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-07-20",
+        "ED-01-08"
+      ],
+      "priority": 21
+    },
+    {
       "id": "ED-08-01",
       "phase": "export",
       "title": "Выгрузить спецификацию сценария",
@@ -1545,7 +1980,8 @@
         "FR-44",
         "FR-45",
         "FR-46",
-        "FR-47"
+        "FR-47",
+        "FR-51"
       ],
       "realizesCAP": [
         "CAP-10"
@@ -1607,7 +2043,8 @@
       "description": "Экспорт: Выгрузить спецификацию проекта; спека — ED-08-03-BE/FE в ED-Редактор.",
       "realizesFR": [
         "FR-42",
-        "FR-43"
+        "FR-43",
+        "FR-51"
       ],
       "realizesCAP": [
         "CAP-10"
@@ -1814,6 +2251,33 @@
       ],
       "dependsOn": [],
       "priority": 5
+    },
+    {
+      "id": "ED-10-01",
+      "phase": "dictionary",
+      "title": "История справочника",
+      "description": "История справочника: GET /api/projects/{pid}/dictionaries/{kind}/history. Документы: BE, FE, QA. Добавлено сверкой 2026-12-01 по готовому коду.",
+      "realizesFR": [
+        "FR-57"
+      ],
+      "realizesCAP": [
+        "CAP-5"
+      ],
+      "docs": [
+        "ED-Редактор/ED-10. История справочников/ED-10-01. История справочника/ED-10-01-BE. История справочника.md",
+        "ED-Редактор/ED-10. История справочников/ED-10-01. История справочника/ED-10-01-FE. История справочника.md",
+        "ED-Редактор/ED-10. История справочников/ED-10-01. История справочника/ED-10-01-QA. История справочника.md"
+      ],
+      "acceptanceCriteria": [
+        "Typecheck passes",
+        "GET /api/projects/{pid}/dictionaries/{kind}/history отвечает по контракту openapi/app/paths, ошибки — по реестру openapi/app/errors",
+        "Verify in browser",
+        "Выполняется FR-57 (BR-Бизнес требования)"
+      ],
+      "dependsOn": [
+        "ED-02-01"
+      ],
+      "priority": 22
     }
   ]
 }

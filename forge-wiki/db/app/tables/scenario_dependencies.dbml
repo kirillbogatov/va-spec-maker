@@ -7,6 +7,9 @@ Table scenario_dependencies {
   name text [not null, default: '']
   type dependency_type [not null, default: 'string']
   options text [not null, default: '[]']
+  description text [not null, default: '']
+  dictionary_id integer [ref: > dependency_dictionary.id, delete: set null, note: 'Значения берутся из справочника зависимостей.']
+  editable integer [not null, default: 0, note: '1 — значение можно менять в самом сценарии.']
 
   Note: 'Зависимость сценария: ссылка на сущность (entity_id) либо собственное name; ref — стабильный ключ для условий; options — варианты для enum.'
 }

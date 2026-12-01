@@ -1,0 +1,14 @@
+Table dictionary_history {
+  id integer [pk]
+  project_id integer [not null, ref: > projects.id, delete: cascade]
+  kind text [not null, note: 'intents, entities, prompts, dependencies, keywords, response-templates.']
+  item_name text [not null]
+  at text [not null]
+  description text [not null]
+
+  indexes {
+    (project_id, kind, id)
+  }
+
+  Note: 'Журнал правок словарей проекта: «Элемент создан/удалён», «Поле: было → стало».'
+}

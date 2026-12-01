@@ -1,0 +1,52 @@
+{
+  "/api/projects/{pid}/prompt-settings": {
+    "get": {
+      "summary": "GET /api/projects/{pid}/prompt-settings",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Настройки промптов проекта. Если запись не создавалась, разделение ответов выключено.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Настройки.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Настройки промптов проекта.",
+                "properties": {
+                  "splitAnswers": {
+                    "type": "boolean",
+                    "description": "Хранить полные и короткие ответы раздельно.",
+                    "example": false
+                  }
+                },
+                "required": [
+                  "splitAnswers"
+                ]
+              },
+              "example": {
+                "splitAnswers": false
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
 - Тесты: vitest в 'core/test' и 'web/src/**/*.test.ts'. Команды: 'npm test', 'npm run build', 'npm run build:demo'.
 
 ## Критические правила реализации
-- Запросы клиента идут в локальный роутер 'core/src/app.ts' (createApp().handle); HTTP нет. Новый маршрут — файл в 'core/src/routes' и подключение в 'createApp'.
+- Запросы клиента идут в локальный роутер 'core/src/app.ts' (createApp().handle); в локальном режиме HTTP нет; в серверном (`server/`) тот же роутер вызывается из Node-сервера. Новый маршрут — файл в 'core/src/routes' и подключение в 'createApp'.
 - Любая запись в БД ядра идёт через 'Db' из 'core/src/sqlite.ts'; сохранение базы в IndexedDB — 'web/src/lib/backend.ts'.
 - Схема БД меняется только добавлением: новая колонка — в SCHEMA и в 'migrate' с увеличением 'user_version'; существующие колонки не удаляются.
 - Сопоставление ключевых слов и стеммер — только в 'core' (AD-06); интерфейс импортирует их из '@va/core'.

@@ -1,0 +1,8 @@
+{
+  "id": "ED-01-11",
+  "stage": "implemented",
+  "attempts": 0,
+  "worktree": null,
+  "qaFindings": [],
+  "learnings": "Фича добавлена в документацию сверкой 2026-12-01 по готовому коду; forge-qa не запускался."
+}

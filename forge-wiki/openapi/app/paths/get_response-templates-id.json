@@ -1,0 +1,88 @@
+{
+  "/api/response-templates/{id}": {
+    "get": {
+      "summary": "GET /api/response-templates/{id}",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Возвращает шаблон ответа.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор шаблона ответа.",
+          "schema": {
+            "type": "integer",
+            "example": 4
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Шаблон ответа.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Шаблон ответа промпта.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор шаблона.",
+                    "example": 4
+                  },
+                  "project_id": {
+                    "type": "integer",
+                    "description": "Идентификатор проекта.",
+                    "example": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название шаблона, уникально в проекте.",
+                    "example": "Подтверждение"
+                  },
+                  "full_answers": {
+                    "type": "array",
+                    "description": "Полные ответы.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "short_answers": {
+                    "type": "array",
+                    "description": "Короткие ответы.",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "project_id",
+                  "name",
+                  "full_answers",
+                  "short_answers"
+                ]
+              },
+              "example": {
+                "id": 4,
+                "project_id": 1,
+                "name": "Подтверждение",
+                "full_answers": [
+                  "Готово, выполняю."
+                ],
+                "short_answers": [
+                  "Готово."
+                ]
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ Table intents {
   name text [not null]
   enabled integer [not null, default: 1]
   comment text [not null, default: '']
+  is_template integer [not null, default: 0, note: '1 — интент принадлежит только шаблону сценария и не попадает в обычные списки.']
 
   indexes {
     (project_id, name) [unique]

@@ -1,0 +1,31 @@
+{
+  "/api/response-templates/{id}": {
+    "delete": {
+      "summary": "DELETE /api/response-templates/{id}",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Удаляет шаблон ответа. Промпты, созданные из него, не меняются.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор шаблона ответа.",
+          "schema": {
+            "type": "integer",
+            "example": 4
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Шаблон удалён, тело ответа пусто."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

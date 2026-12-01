@@ -1,0 +1,79 @@
+{
+  "/api/projects/{pid}/prompt-settings": {
+    "put": {
+      "summary": "PUT /api/projects/{pid}/prompt-settings",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Сохраняет настройки промптов. При выключении разделения короткие ответы всех промптов и шаблонов проекта объединяются с полными.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Настройки.",
+              "properties": {
+                "splitAnswers": {
+                  "type": "boolean",
+                  "description": "true — раздельно, false — объединять.",
+                  "example": false
+                }
+              },
+              "required": [
+                "splitAnswers"
+              ]
+            },
+            "example": {
+              "splitAnswers": false
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Настройки сохранены.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Настройки промптов проекта.",
+                "properties": {
+                  "splitAnswers": {
+                    "type": "boolean",
+                    "description": "Хранить полные и короткие ответы раздельно.",
+                    "example": true
+                  }
+                },
+                "required": [
+                  "splitAnswers"
+                ]
+              },
+              "example": {
+                "splitAnswers": false
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

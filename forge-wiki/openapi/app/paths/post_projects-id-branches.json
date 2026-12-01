@@ -1,0 +1,107 @@
+{
+  "/api/projects/{id}/branches": {
+    "post": {
+      "summary": "POST /api/projects/{id}/branches",
+      "tags": [
+        "Проекты"
+      ],
+      "description": "Создаёт пустую ветку: проект с тем же названием и описанием, без словарей и сценариев; настройки не копируются.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта (любой из веток).",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Параметры ветки.",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Название ветки; непустое, уникально в группе веток без учёта регистра.",
+                  "example": "feature-x"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "example": {
+              "name": "feature-x"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Ветка создана.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Ветка проекта.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор проекта-ветки.",
+                    "example": 2
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название проекта (общее для всех веток).",
+                    "example": "Умный дом"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Описание проекта.",
+                    "example": ""
+                  },
+                  "branch_group_id": {
+                    "type": "integer",
+                    "description": "Идентификатор группы веток; равен идентификатору первой ветки.",
+                    "example": 1
+                  },
+                  "branch_name": {
+                    "type": "string",
+                    "description": "Название ветки, уникально в группе без учёта регистра.",
+                    "example": "feature-x"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "description",
+                  "branch_group_id",
+                  "branch_name"
+                ]
+              },
+              "example": {
+                "id": 2,
+                "name": "Умный дом",
+                "description": "",
+                "branch_group_id": 1,
+                "branch_name": "feature-x"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

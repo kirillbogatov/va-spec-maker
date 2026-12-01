@@ -5,6 +5,9 @@ Table scenario_parts {
   name text [not null, default: '']
   description text [not null, default: '']
   layout text [not null, default: '{}']
+  preconditions text [not null, default: '[]', note: 'JSON-массив предусловий вкладки.']
+  precondition text [not null, default: '', note: 'Устаревшее текстовое предусловие.']
+  precond_mode cond_mode [not null, default: 'all']
 
   Note: 'Вкладка сценария; layout — JSON положения узлов по именам состояний.'
 }

@@ -1,0 +1,101 @@
+{
+  "/api/projects/{pid}/response-templates": {
+    "get": {
+      "summary": "GET /api/projects/{pid}/response-templates",
+      "tags": [
+        "Промпты"
+      ],
+      "description": "Список шаблонов ответа проекта по возрастанию идентификатора.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Список шаблонов.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "description": "Шаблоны ответа.",
+                "items": {
+                  "type": "object",
+                  "description": "Шаблон ответа в списке.",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Идентификатор шаблона.",
+                      "example": 4
+                    },
+                    "project_id": {
+                      "type": "integer",
+                      "description": "Идентификатор проекта.",
+                      "example": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Название шаблона, уникально в проекте.",
+                      "example": "Подтверждение"
+                    },
+                    "full_answers": {
+                      "type": "array",
+                      "description": "Полные ответы.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "short_answers": {
+                      "type": "array",
+                      "description": "Короткие ответы.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "has_answer": {
+                      "type": "boolean",
+                      "description": "Задан ли хотя бы один полный ответ.",
+                      "example": true
+                    },
+                    "hint": {
+                      "type": "string",
+                      "description": "Первый непустой полный ответ.",
+                      "example": "Готово, выполняю."
+                    },
+                    "scenarios": {
+                      "type": "array",
+                      "description": "Всегда пустой список (шаблон к сценариям не подключается).",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "step_count": {
+                      "type": "integer",
+                      "description": "Всегда 0.",
+                      "example": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "has_answer",
+                    "hint",
+                    "scenarios",
+                    "step_count"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

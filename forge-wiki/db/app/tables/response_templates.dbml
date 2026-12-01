@@ -1,0 +1,13 @@
+Table response_templates {
+  id integer [pk]
+  project_id integer [not null, ref: > projects.id, delete: cascade]
+  name text [not null]
+  full_answers text [not null, default: '[]']
+  short_answers text [not null, default: '[]']
+
+  indexes {
+    (project_id, name) [unique]
+  }
+
+  Note: 'Шаблон ответа промпта: наборы полных и коротких ответов (JSON-массивы строк), из которых создаются промпты.'
+}

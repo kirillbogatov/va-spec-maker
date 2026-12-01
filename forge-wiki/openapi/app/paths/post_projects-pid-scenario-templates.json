@@ -1,0 +1,92 @@
+{
+  "/api/projects/{pid}/scenario-templates": {
+    "post": {
+      "summary": "POST /api/projects/{pid}/scenario-templates",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Создаёт шаблон сценария: пустой с одной вкладкой или копией существующего сценария проекта, если передан source_id.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "description": "Параметры шаблона.",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Название шаблона.",
+                  "example": "Типовой диалог"
+                },
+                "source_id": {
+                  "type": "integer",
+                  "description": "Идентификатор сценария проекта, с которого делается копия; необязателен.",
+                  "example": 3
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "example": {
+              "name": "Типовой диалог",
+              "source_id": 3
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Шаблон создан.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Созданный шаблон.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор.",
+                    "example": 7
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название.",
+                    "example": "Типовой диалог"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              "example": {
+                "id": 7,
+                "name": "Типовой диалог"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "/api/scenarios/{sourceId}/copy-to/{targetId}": {
+    "put": {
+      "summary": "PUT /api/scenarios/{sourceId}/copy-to/{targetId}",
+      "tags": [
+        "Сценарии"
+      ],
+      "description": "Копирует содержимое сценария в сценарий другой ветки того же проекта и заменяет его. Шаблоны не копируются.",
+      "parameters": [
+        {
+          "name": "sourceId",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор исходного сценария.",
+          "schema": {
+            "type": "integer",
+            "example": 3
+          }
+        },
+        {
+          "name": "targetId",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор сценария-приёмника в другой ветке.",
+          "schema": {
+            "type": "integer",
+            "example": 8
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Сценарий-приёмник обновлён.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Сценарий.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Идентификатор сценария.",
+                    "example": 12
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Название.",
+                    "example": "Установка температуры"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              "example": {
+                "id": 8,
+                "name": "Установка температуры"
+              }
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

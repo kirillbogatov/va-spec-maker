@@ -1,0 +1,17 @@
+Table scenario_change_events {
+  id integer [pk]
+  scenario_id integer [not null, ref: > scenarios.id, delete: cascade]
+  source_type text [not null, note: 'entity, dependency, intent или prompt (в коде допустим и result_code, в Public не создаётся).']
+  source_id integer [not null]
+  source_name text [not null, default: '']
+  summary text [not null, default: '']
+  created_at text [not null, default: `CURRENT_TIMESTAMP`]
+  resolved_at text [note: 'Снято с учёта (при экспорте); такие события не показываются.']
+  reviewed_at text [note: 'Отмечено проверенным.']
+
+  indexes {
+    (scenario_id, resolved_at)
+  }
+
+  Note: 'Правки словарей, затронувшие сценарий и ждущие проверки перед экспортом. Заменяет автоматическую историю сценария.'
+}

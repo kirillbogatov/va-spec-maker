@@ -1,0 +1,91 @@
+{
+  "/api/projects/{pid}/dictionaries/{kind}/history": {
+    "get": {
+      "summary": "GET /api/projects/{pid}/dictionaries/{kind}/history",
+      "tags": [
+        "Проекты"
+      ],
+      "description": "Журнал изменений справочника проекта: кто и что менял в объектах этого вида, новые записи сверху.",
+      "parameters": [
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "description": "Идентификатор проекта.",
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        {
+          "name": "kind",
+          "in": "path",
+          "required": true,
+          "description": "Справочник: intents, entities, prompts, dependencies, keywords или response-templates.",
+          "schema": {
+            "type": "string",
+            "example": "intents"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Записи журнала.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "description": "Записи по убыванию времени.",
+                "items": {
+                  "type": "object",
+                  "description": "Запись журнала.",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Идентификатор записи.",
+                      "example": 12
+                    },
+                    "kind": {
+                      "type": "string",
+                      "description": "Вид справочника.",
+                      "example": "intents"
+                    },
+                    "item_name": {
+                      "type": "string",
+                      "description": "Название объекта на момент изменения.",
+                      "example": "INT_SET_TEMP"
+                    },
+                    "at": {
+                      "type": "string",
+                      "description": "Время изменения (UTC).",
+                      "example": "2026-11-20 10:15:00"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Описание изменения по полям.",
+                      "example": "Название: INT_SET → INT_SET_TEMP"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "item_name",
+                    "at",
+                    "description"
+                  ]
+                }
+              },
+              "example": []
+            }
+          }
+        },
+        "400": {
+          "$ref": "#/components/responses/BadRequest"
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        }
+      }
+    }
+  }
+}

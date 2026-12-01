@@ -3,10 +3,12 @@ Table prompts {
   project_id integer [not null, ref: > projects.id, delete: cascade]
   name text [not null]
   full_answers text [not null, default: '[]']
+  short_answers text [not null, default: '[]', note: 'Короткие ответы; при выключенном разделении (prompt_settings) пусты — все варианты лежат в full_answers.']
+  is_template integer [not null, default: 0, note: '1 — промпт принадлежит только шаблону сценария.']
 
   indexes {
     (project_id, name) [unique]
   }
 
-  Note: 'Промпт проекта: full_answers — JSON-массив вариантов ответа ассистента.'
+  Note: 'Промпт проекта: full_answers и short_answers — JSON-массивы вариантов ответа ассистента.'
 }
