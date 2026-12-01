@@ -1,4 +1,6 @@
 import { createAuth, type Session, type SessionStore, type UserRecord, type UserStore } from '@/lib/auth';
+import { remoteAuth } from '@/lib/remoteAuth';
+import { SERVER } from '@/lib/storageMode';
 
 const DB = 'va-spec-maker-auth';
 const STORE = 'users';
@@ -42,4 +44,5 @@ const localSessionStore: SessionStore = {
   },
 };
 
-export const auth = createAuth({ users: idbUserStore, session: localSessionStore });
+/** В серверной сборке пароли и сессии проверяет сервер; иначе учётные записи живут в IndexedDB браузера. */
+export const auth: ReturnType<typeof createAuth> = SERVER ? remoteAuth : createAuth({ users: idbUserStore, session: localSessionStore });

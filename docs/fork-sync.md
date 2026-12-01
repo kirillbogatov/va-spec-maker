@@ -14,8 +14,9 @@ ATOM VA Spec Maker (`gitlab.int.e-kama.com/automotive/atom-voice/l3-gen`) и п�
 | SVG схемы | `web/src/lib/stateSvg.ts` | `schemeSvg.ts` и встроенные шрифты `schemeFonts.ts` |
 | Сборка | Windows и macOS (`scripts/build-*.mjs`), CI в GitLab (`.gitlab-ci.yml`) | GitHub Pages (`.github/workflows/pages.yml`) |
 | Языки интерфейса спецификации | Русский | Русский и английский |
+| Серверный режим | `server/` (демо с кодами результатов), CI в GitLab | `server/` (демо без кодов результатов), сборка `build:server` в GitHub Actions не публикуется |
 
-Общими (на момент сверки совпадают или почти совпадают) считаются: `core/src/sqlite.ts`, `dependency-links.ts`, `part-preconditions.ts`, `scenario-copy.ts`, `template-objects.ts`, `prompt-settings.ts`, `routes/response-templates.ts`, `export/conditions.ts`, `export/proofing.ts`, `export/state-order.ts`; в `web/src/lib/`: `backend.ts` (кроме сидирования демо), `elkLayout.ts`, `saveStore.ts`, `svgPages.ts`, `panelVisibility.ts`, `optionHints.ts`, `dependencyEdits.ts`, `scenarioEdits.ts`, `theme.ts`, `utils.ts`, `backup.ts`; компоненты `web/src/components/ui/*` и токены `web/src/index.css`.
+Общими (на момент сверки совпадают или почти совпадают) считаются: `core/src/sqlite.ts`, `dependency-links.ts`, `part-preconditions.ts`, `scenario-copy.ts`, `template-objects.ts`, `prompt-settings.ts`, `routes/response-templates.ts`, `export/conditions.ts`, `export/proofing.ts`, `export/state-order.ts`; в `web/src/lib/`: `backend.ts` (кроме сидирования демо), `elkLayout.ts`, `saveStore.ts`, `svgPages.ts`, `panelVisibility.ts`, `optionHints.ts`, `dependencyEdits.ts`, `scenarioEdits.ts`, `theme.ts`, `utils.ts`, `backup.ts`, `storageMode.ts`, `remoteAuth.ts`, `authStores.ts`; логика входа `core/src/auth.ts`; сервер `server/` целиком; компоненты `web/src/components/ui/*` и токены `web/src/index.css`.
 
 ## Как переносить
 
@@ -37,3 +38,4 @@ ATOM VA Spec Maker (`gitlab.int.e-kama.com/automotive/atom-voice/l3-gen`) и п�
 | 2026-11-30 | Тест совместимости ищет соседнюю версию (`VA_PUBLIC_DIR` / `VA_ATOM_DIR`, соседние каталоги) и пропускается без неё | сделано | сделано |
 | 2026-11-30 | Публичная версия: `renderTableDocx` и SVG-шрифты грузятся лениво, убрано предупреждение `INEFFECTIVE_DYNAMIC_IMPORT` для `schemeSvg` | — | сделано |
 | 2026-11-30 | Демо: ветки v1.1/v1.2 достраиваются только при переходе старой сессии — удалённые ветки больше не возвращаются после перезагрузки (`web/src/lib/backend.ts`) | сделано | перенесено 2026-11-30 |
+| 2026-11-30 | Серверный режим: `server/` (файл SQLite, `users.json`, суточные копии, вход на сервере), сборка `build:server`, переключение клиента (`storageMode.ts`, `remoteAuth.ts`, `backend.ts`, `authStores.ts`), `createAuth` перенесён в `core/src/auth.ts`, Docker, E2E `*.server.spec.ts` | сделано | перенесено 2026-11-30 (демо-проект без кодов результатов; обновление демо по версии — только в локальном режиме) |

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { backupProject } from '@/lib/backup';
 import { projectsNeedingBackup, readBackupAt, readReminderState, snoozeBackupReminder } from '@/lib/backupReminder';
 import { DEMO } from '@/lib/demoMode';
+import { SERVER } from '@/lib/storageMode';
 import type { ProjectListItem } from '@/lib/types';
 
 const parseCreated = (s: string) => new Date(s.replace(' ', 'T') + 'Z').getTime() || 0;
@@ -11,7 +12,8 @@ const parseCreated = (s: string) => new Date(s.replace(' ', 'T') + 'Z').getTime(
 /** Напоминание на странице проектов: данные хранятся только в браузере, JSON-копия — единственная страховка. */
 export function BackupReminder({ projects }: { projects: ProjectListItem[] }) {
   const [, rerender] = useState(0);
-  if (DEMO || projects.length === 0) return null;
+  // На сервере проекты не пропадут вместе с браузером: напоминание не нужно.
+  if (DEMO || SERVER || projects.length === 0) return null;
   const due = projectsNeedingBackup({
     now: Date.now(),
     ...readReminderState(),

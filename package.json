@@ -5,15 +5,20 @@
   "type": "module",
   "workspaces": [
     "core",
-    "web"
+    "web",
+    "server"
   ],
   "scripts": {
     "dev": "npm run dev -w web",
     "build": "npm run build -w web",
     "build:demo": "npm run build:demo -w web",
+    "build:server": "npm run build:server -w web",
     "dev:demo": "npm run dev:demo -w web",
-    "test": "npm run test -w core && npm run test -w web",
-    "typecheck": "npm run typecheck -w core && npm run typecheck -w web",
+    "dev:server": "npm run dev:server -w web",
+    "start:server": "npm run start -w server",
+    "server": "npm run build:server && npm run start:server",
+    "test": "npm run test -w core && npm run test -w web && npm run test -w server",
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w web && npm run typecheck -w server",
     "e2e": "playwright test"
   },
   "devDependencies": {

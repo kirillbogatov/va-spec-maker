@@ -13,11 +13,14 @@ export default defineConfig({
   reporter: [['list']],
   use: { launchOptions: { executablePath }, trace: 'retain-on-failure' },
   projects: [
-    { name: 'demo', testIgnore: /UJ-4/, use: { baseURL: 'http://localhost:5174' } },
+    { name: 'demo', testIgnore: [/UJ-4/, /\.server\.spec\.ts$/], use: { baseURL: 'http://localhost:5174' } },
     { name: 'app', testMatch: /UJ-4/, use: { baseURL: 'http://localhost:5173' } },
+    // Серверный режим (данные на сервере из server/) проверяется на собранном клиенте, как в реальном развёртывании.
+    { name: 'server', testMatch: /\.server\.spec\.ts$/, use: { baseURL: 'http://localhost:5175' } },
   ],
   webServer: [
     { command: 'npm run dev:demo -w web -- --port 5174 --strictPort', url: 'http://localhost:5174', reuseExistingServer: true, timeout: 120_000 },
     { command: 'npm run dev -w web -- --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true, timeout: 120_000 },
+    { command: 'npm run build:server && node scripts/e2e-server.mjs 5175', url: 'http://localhost:5175/api/health', reuseExistingServer: false, timeout: 180_000 },
   ],
 });

@@ -15,3 +15,5 @@ export type { Cell, TableDef } from './export/tables';
 export type { KeywordDef } from './keywords';
 
 export { convertScenarioDocument } from './document-import';
+export { AuthError, createAuth, memorySessionStore, memoryUserStore } from './auth';
+export type { Auth, PublicUser, Role, Session, SessionStore, UserRecord, UserStore } from './auth';

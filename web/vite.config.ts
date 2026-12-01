@@ -8,13 +8,16 @@ import { defineConfig } from 'vitest/config';
 // Версия демо-проекта = хэш его исходника: правка core/src/demo.ts сама меняет версию, и сохранённое демо обновляется
 const demoVersion = createHash('sha1').update(readFileSync(path.resolve(import.meta.dirname, '../core/src/demo.ts'))).digest('hex').slice(0, 12);
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: process.env.BASE_PATH ?? '/',
   define: { __DEMO_VERSION__: JSON.stringify(demoVersion) },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@va/core': path.resolve(import.meta.dirname, '../core/src/index.ts'), '@': path.resolve(import.meta.dirname, './src') } },
-  server: { port: 5173 },
+  // dev:server: запросы /api идут на сервер из server/ (npm run start:server, порт VA_SERVER_PORT или 8080).
+  server: { port: 5173, proxy: mode === 'server' ? { '/api': `http://localhost:${process.env.VA_SERVER_PORT ?? 8080}` } : undefined },
   build: {
+    // Серверная сборка лежит отдельно, чтобы её нельзя было спутать с обычной (данные в браузере).
+    outDir: mode === 'server' ? 'dist-server' : 'dist',
     rolldownOptions: {
       output: {
         // Библиотеки отдельно от кода приложения: обновление приложения не сбрасывает их кэш в браузере.
@@ -30,4 +33,4 @@ export default defineConfig({
     chunkSizeWarningLimit: 1500,
   },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
-});
+}));

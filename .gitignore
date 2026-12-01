@@ -4,3 +4,4 @@ web/dist
 data/
 test-results/
 playwright-report/
+web/dist-server

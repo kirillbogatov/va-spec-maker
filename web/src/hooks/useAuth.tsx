@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { PublicUser } from '@/lib/auth';
 import { auth } from '@/lib/authStores';
 import { DEMO, DEMO_USER } from '@/lib/demoMode';
+import { SESSION_EXPIRED } from '@/lib/storageMode';
 
 export type AuthState =
   | { status: 'loading' }
@@ -35,6 +36,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       off = true;
     };
+  }, []);
+
+  // Серверный режим: сессия закончилась на сервере — показываем экран входа вместо ошибок в каждом запросе.
+  useEffect(() => {
+    const expire = () => setState((s) => (s.status === 'authed' ? { status: 'anonymous' } : s));
+    window.addEventListener(SESSION_EXPIRED, expire);
+    return () => window.removeEventListener(SESSION_EXPIRED, expire);
   }, []);
 
   const createAdmin = useCallback(async (login: string, password: string) => {

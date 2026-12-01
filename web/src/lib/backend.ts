@@ -3,6 +3,7 @@ import { createBytesCache } from '@/lib/dbCache';
 import { markChanged } from '@/lib/backupReminder';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { DEMO } from '@/lib/demoMode';
+import { SERVER, serverFetch } from '@/lib/storageMode';
 
 const IDB = 'va-spec-maker';
 const KEY = 'db';
@@ -157,8 +158,24 @@ async function seed(): Promise<void> {
   await seedDemo(app);
 }
 
+/** Серверный режим: тело ответа восстанавливается по заголовку X-VA-Body (см. server/src/server.ts). */
+async function serverRequest(method: string, url: string, body?: unknown, options?: RequestOptions): Promise<AppResponse> {
+  const withExpected = options && 'expected' in options;
+  const r = await serverFetch(method, url, withExpected ? { body, expected: options.expected } : body, withExpected ? { 'x-va-expected': '1' } : {});
+  const headers: Record<string, string> = {};
+  r.headers.forEach((value, key) => { headers[key] = value; });
+  const kind = r.headers.get('x-va-body') ?? (r.headers.get('content-type')?.includes('json') ? 'json' : 'text');
+  let payload: unknown;
+  if (kind === 'blob') payload = await r.blob();
+  else if (kind === 'text') payload = await r.text();
+  else if (kind === 'json') payload = await r.json().catch(() => undefined);
+  if (method !== 'GET' && r.ok) changes?.postMessage('changed');
+  return { status: r.status, headers, body: payload };
+}
+
 /** Открывает БД из IndexedDB (или создаёт новую с демо-проектом). */
 export async function initBackend(): Promise<void> {
+  if (SERVER) return;
   if (!DEMO) {
     navigator.storage?.persist?.().catch(() => {});
     await stored(async () => {
@@ -225,6 +242,7 @@ async function refreshDemo(): Promise<void> {
 export interface RequestOptions { expected?: unknown }
 
 export async function request(method: string, url: string, body?: unknown, options?: RequestOptions): Promise<AppResponse> {
+  if (SERVER) return serverRequest(method, url, body, options);
   // Запрос мог прийти раньше, чем AuthGate запустил инициализацию (например, из раннего кода страницы): ждём базу.
   await ensureBackend();
   const run = async (): Promise<AppResponse> => {
@@ -252,6 +270,13 @@ export const ensureBackend = (): Promise<void> => (starting ??= initBackend());
 
 /** Добавляет ещё один демо-проект в текущую БД. */
 export async function addDemo(): Promise<void> {
+  if (SERVER) {
+    const r = await serverFetch('POST', '/api/demo-project');
+    const data = (await r.json().catch(() => ({}))) as { id?: number; message?: string };
+    if (!r.ok || !data.id) throw new Error(data.message ?? 'Не удалось добавить демо-проект');
+    changes?.postMessage('changed');
+    return;
+  }
   if (!DEMO) {
     await stored(seed, () => true);
     return;

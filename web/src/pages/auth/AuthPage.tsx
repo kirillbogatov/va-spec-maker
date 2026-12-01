@@ -3,6 +3,11 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
+import { SERVER } from '@/lib/storageMode';
+
+const STORAGE_NOTE = SERVER
+  ? 'Пользователи и проекты хранятся на сервере и доступны всем вошедшим пользователям. Администратор может сбросить пароль пользователя. Если потерян пароль единственного администратора, обратитесь к тому, кто обслуживает сервер.'
+  : 'Пользователи, email и хеши паролей хранятся в браузере. Администратор может сбросить пароль пользователя. Если потерян пароль единственного администратора, очистите данные сайта и импортируйте проекты из JSON-копии.';
 
 /** Первый запуск: создание администратора. Дальше: вход по логину и паролю. */
 export function AuthPage() {
@@ -52,7 +57,7 @@ export function AuthPage() {
         <Button type="submit" className="w-full" disabled={busy || !login.trim() || !password}>
           {setup ? 'Создать и войти' : 'Войти'}
         </Button>
-        <p className="text-xs text-muted-foreground">Пользователи, email и хеши паролей хранятся в браузере. Администратор может сбросить пароль пользователя. Если потерян пароль единственного администратора, очистите данные сайта и импортируйте проекты из JSON-копии.</p>
+        <p className="text-xs text-muted-foreground">{STORAGE_NOTE}</p>
       </form>
     </div>
   );
