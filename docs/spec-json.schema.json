@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "va-spec-maker/spec/v1",
+  "title": "VA Spec Maker — машиночитаемая спецификация (FR-68)",
+  "description": "Выгрузка сценария или проекта для разработчиков ассистента: тот же состав, что у DOCX/MD, без вёрстки. Текстовые подписи (условия, предусловия) — на языке спецификации (lang). Формат общий для ATOM и публичной версии; поля, которых в версии нет, выгружаются пустыми.",
+  "type": "object",
+  "required": ["format", "version", "kind", "lang", "generatedAt", "project", "intents", "entities", "scenarioEntities", "prompts", "dependencies", "changelog", "parts"],
+  "properties": {
+    "format": { "const": "va-spec-maker/spec" },
+    "version": { "const": 1 },
+    "kind": { "enum": ["scenario", "project"] },
+    "lang": { "enum": ["ru", "en"] },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "project": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "description": { "type": "string", "description": "Только при kind = project." } }
+    },
+    "scenario": {
+      "description": "Только при kind = scenario.",
+      "type": "object",
+      "required": ["name", "description", "mode", "diagramUrl", "customSections"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "mode": { "type": "string" },
+        "diagramUrl": { "type": "string" },
+        "customSections": { "type": "array", "items": { "type": "object", "required": ["title", "content"], "properties": { "title": { "type": "string" }, "content": { "type": "string" }, "after": { "type": "string" } } } }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "phrases", "patterns", "sourcePhrases", "entities"],
+        "properties": {
+          "name": { "type": "string" },
+          "phrases": { "$ref": "#/$defs/strings" },
+          "patterns": { "$ref": "#/$defs/strings" },
+          "sourcePhrases": { "$ref": "#/$defs/strings", "description": "Фразы, из которых получены паттерны." },
+          "keywords": { "type": "array", "items": { "$ref": "#/$defs/strings" }, "description": "Публичная версия: ключевые слова каждой фразы (по порядку фраз)." },
+          "entities": { "type": "array", "items": { "type": "object", "required": ["name", "required"], "properties": { "name": { "type": "string" }, "required": { "type": "boolean" } } } }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "rangeMin", "rangeMax", "multipleValues", "values"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "rangeMin": { "type": "string" },
+          "rangeMax": { "type": "string" },
+          "multipleValues": { "type": "boolean" },
+          "values": { "type": "array", "items": { "type": "object", "required": ["value", "synonyms"], "properties": { "value": { "type": "string" }, "synonyms": { "$ref": "#/$defs/strings" } } } }
+        }
+      }
+    },
+    "scenarioEntities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario", "entity", "followupPrompt", "required", "isArray"],
+        "properties": { "scenario": { "type": "string" }, "entity": { "type": "string" }, "followupPrompt": { "type": "string" }, "required": { "type": "boolean" }, "isArray": { "type": "boolean" } }
+      }
+    },
+    "prompts": {
+      "type": "array",
+      "items": { "type": "object", "required": ["name", "fullAnswers", "shortAnswers"], "properties": { "name": { "type": "string" }, "fullAnswers": { "$ref": "#/$defs/strings" }, "shortAnswers": { "$ref": "#/$defs/strings" } } }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "object", "required": ["scenario", "name", "type", "values", "description"], "properties": { "scenario": { "type": "string" }, "name": { "type": "string" }, "type": { "type": "string" }, "values": { "$ref": "#/$defs/strings" }, "description": { "type": "string" } } }
+    },
+    "changelog": {
+      "type": "array",
+      "items": { "type": "object", "required": ["date", "task", "author", "description"], "properties": { "scenario": { "type": "string" }, "date": { "type": "string" }, "task": { "type": "string" }, "author": { "type": "string" }, "description": { "type": "string" } } }
+    },
+    "parts": {
+      "description": "Вкладки сценария (для проекта — вкладки всех сценариев, поле scenario заполнено).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "description", "preconditionMode", "preconditions", "precondition", "transitions", "globalTransitions"],
+        "properties": {
+          "scenario": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "preconditionMode": { "enum": ["all", "any"] },
+          "preconditions": { "$ref": "#/$defs/strings" },
+          "precondition": { "type": "string" },
+          "transitions": { "type": "array", "items": { "$ref": "#/$defs/transition" } },
+          "globalTransitions": { "type": "array", "items": { "$ref": "#/$defs/transition" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "transition": {
+      "type": "object",
+      "required": ["from", "intent", "anyIntent", "requestParams", "conditionMode", "conditions", "to", "prompts", "systemActions", "resultCodes"],
+      "properties": {
+        "from": { "type": ["string", "null"], "description": "null у глобального перехода." },
+        "intent": { "type": ["string", "null"], "description": "null при anyIntent = true." },
+        "anyIntent": { "type": "boolean" },
+        "requestParams": { "$ref": "#/$defs/strings" },
+        "conditionMode": { "enum": ["all", "any"] },
+        "conditions": { "$ref": "#/$defs/strings" },
+        "to": { "$ref": "#/$defs/strings" },
+        "prompts": { "$ref": "#/$defs/strings", "description": "Ответы состояния-назначения." },
+        "systemActions": { "$ref": "#/$defs/strings" },
+        "resultCodes": { "$ref": "#/$defs/strings" }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { ImportProjectDialog } from './ImportProjectDialog';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download, FileText, FolderOpen, MoreHorizontal, Pencil, Plus, X, Upload } from 'lucide-react';
+import { Download, FileJson, FileText, FolderOpen, MoreHorizontal, Pencil, Plus, X, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Logo } from '@/components/Logo';
 import { UserMenu } from '@/components/UserMenu';
@@ -15,6 +15,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { api } from '@/lib/api';
 import { readSpecLang } from '@/lib/specLang';
 import { backupProject } from '@/lib/backup';
+import { BackupReminder } from '@/components/BackupReminder';
 import { addDemo } from '@/lib/backend';
 import type { ProjectListItem } from '@/lib/types';
 
@@ -103,8 +104,8 @@ export function ProjectsPage() {
   const exportJson = async (p: ProjectListItem) => {
     await backupProject(p);
   };
-  const exportDocx = (p: ProjectListItem) =>
-    api.exportFile(`/api/projects/${p.id}/export?format=docx&lang=${readSpecLang(p.id)}`, `${p.name}.docx`).catch((e: Error) => toast.error(e.message));
+  const exportSpec = (p: ProjectListItem, format: 'docx' | 'json') =>
+    api.exportFile(`/api/projects/${p.id}/export?format=${format}&lang=${readSpecLang(p.id)}`, `${p.name}.${format === 'json' ? 'spec.json' : format}`).catch((e: Error) => toast.error(e.message));
   const [importing, setImporting] = useState(false);
   const loadDemo = async () => {
     await addDemo();
@@ -128,6 +129,7 @@ export function ProjectsPage() {
           <Button variant="outline" className="h-10 sm:h-9" onClick={() => setImporting(true)}><Upload className="size-4" /> Импорт проекта</Button>
         </div>
 
+        <BackupReminder projects={displayedProjects} />
         {isLoading && <p role="status" className="py-6 text-sm text-muted-foreground">Загрузка проектов…</p>}
         {isError && (
           <div role="alert" className="mb-6 space-y-3 text-sm">
@@ -163,7 +165,8 @@ export function ProjectsPage() {
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem className="min-h-9" onClick={() => setDialog({ project: p })}><Pencil className="size-4" /> Изменить описание</DropdownMenuItem>
                         <DropdownMenuItem className="min-h-9" onClick={() => exportJson(p)}><Download className="size-4" /> Экспорт (.json)</DropdownMenuItem>
-                        <DropdownMenuItem className="min-h-9" onClick={() => exportDocx(p)}><FileText className="size-4" /> Скачать .docx</DropdownMenuItem>
+                        <DropdownMenuItem className="min-h-9" onClick={() => exportSpec(p, 'docx')}><FileText className="size-4" /> Скачать .docx</DropdownMenuItem>
+                        <DropdownMenuItem className="min-h-9" onClick={() => exportSpec(p, 'json')}><FileJson className="size-4" /> Спецификация для разработки (.spec.json)</DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className="min-h-9" variant="destructive" disabled={(p.branch_count ?? 1) > 1} onClick={() => setDeleting(p)}><X className="size-4" /> Удалить</DropdownMenuItem>
                       </DropdownMenuContent>

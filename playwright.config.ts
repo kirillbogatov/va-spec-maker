@@ -8,6 +8,8 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
+  // В CI один повтор отделяет нестабильный тест от сломанного: такой тест помечается как flaky в отчёте.
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: { launchOptions: { executablePath }, trace: 'retain-on-failure' },
   projects: [

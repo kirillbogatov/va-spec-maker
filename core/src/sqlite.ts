@@ -23,8 +23,16 @@ function tagged(e: unknown): never {
   throw e;
 }
 
+/** Модуль WASM инициализируется один раз на процесс: повторная загрузка на каждый запрос дорогая. */
+let sqlModule: ReturnType<typeof initSqlJs> | undefined;
+const loadSqlJs = (opts: OpenOpts) => {
+  sqlModule ??= initSqlJs(opts.locateFile ? { locateFile: opts.locateFile } : {});
+  sqlModule.catch(() => { sqlModule = undefined; });
+  return sqlModule;
+};
+
 export async function openSqlite(opts: OpenOpts = {}): Promise<Db> {
-  const SQL = await initSqlJs(opts.locateFile ? { locateFile: opts.locateFile } : {});
+  const SQL = await loadSqlJs(opts);
   const raw = new SQL.Database(opts.data);
   raw.exec('PRAGMA foreign_keys = ON');
   let depth = 0;

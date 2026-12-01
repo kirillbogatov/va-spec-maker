@@ -8,7 +8,9 @@ export { dumpProject, importProject } from './project-dump';
 export { stem, normalizeText, phraseKey, findSlotMatches, findSlots } from './stem';
 export type { SlotMatch } from './stem';
 export { matchKeywords } from './keywords';
-export { renderTableDocx } from './export/docx';
+import type { TableDef as DocxTableDef } from './export/tables';
+/** Библиотека docx грузится отдельным чанком только при выгрузке в Word. */
+export const renderTableDocx = async (title: string, table: DocxTableDef): Promise<Blob> => (await import('./export/docx')).renderTableDocx(title, table);
 export type { Cell, TableDef } from './export/tables';
 export type { KeywordDef } from './keywords';
 

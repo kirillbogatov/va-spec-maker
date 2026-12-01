@@ -1,7 +1,9 @@
 import { combineSvgPages } from '@/lib/svgPages';
 import { api } from '@/lib/api';
 import { downloadBlob } from '@/lib/download';
-import type { SchemeRule, SchemeState } from '@/lib/schemeSvg';
+// schemeSvg уже входит в чанк экрана сценариев (через stateSvg), поэтому импортируется обычным образом;
+// встроенные шрифты тяжёлые и грузятся только при выгрузке SVG.
+import { buildSchemeSvg, type SchemeRule, type SchemeState } from '@/lib/schemeSvg';
 import { analyzeSteps, splitNext, stepIntentLabel, type Analysis } from '@/lib/states';
 import type { Dependency, EntityListItem, IntentListItem, Layout, PromptListItem, ScenarioPart, Step } from '@/lib/types';
 import { conditionLabel } from '../dependencies';
@@ -20,7 +22,7 @@ const FONTS = ["400 11px 'IBM Plex Sans'", "italic 400 11px 'IBM Plex Sans'", "5
 
 /** Собирает отдельный лист вкладки. */
 async function buildExportSchemeSvg(a: SchemeExportArgs): Promise<string> {
-  const [{ buildSchemeSvg }, { SCHEME_FONT_CSS }] = await Promise.all([import('@/lib/schemeSvg'), import('@/lib/schemeFonts')]);
+  const { SCHEME_FONT_CSS } = await import('@/lib/schemeFonts');
   await Promise.all(FONTS.map((f) => document.fonts.load(f).catch(() => [])));
 
   // Пример запроса — первая фраза интента

@@ -3,10 +3,15 @@ import { createApp } from '../src/app';
 import { openDb } from '../src/db';
 import { existsSync } from 'node:fs';
 
-const otherDbUrl = new URL('../../../VA Spec Maker — ATOM/core/src/db.ts', import.meta.url);
-const otherAppUrl = new URL('../../../VA Spec Maker — ATOM/core/src/app.ts', import.meta.url);
+// Совместимость с ATOM-версией: её ядро ищется рядом с репозиторием (VA_ATOM_DIR или соседние каталоги).
+const otherCore = [process.env.VA_ATOM_DIR, '../../../ATOM', '../../../VA Spec Maker — ATOM']
+  .filter((dir): dir is string => !!dir)
+  .map((dir) => new URL(`${dir.replace(/\\/g, '/').replace(/\/?$/, '/')}core/src/`, new URL('.', import.meta.url)))
+  .find((dir) => existsSync(new URL('db.ts', dir)));
+const otherDbUrl = new URL('db.ts', otherCore ?? import.meta.url);
+const otherAppUrl = new URL('app.ts', otherCore ?? import.meta.url);
 
-it.skipIf(!existsSync(otherDbUrl))('creates, loads and edits prompts across repeated switches between both editions without internal errors', async () => {
+it.skipIf(!otherCore)('creates, loads and edits prompts across repeated switches between both editions without internal errors', async () => {
   const { openDb: openOther } = await import(/* @vite-ignore */ otherDbUrl.href) as { openDb: typeof openDb };
   const { createApp: otherApp } = await import(/* @vite-ignore */ otherAppUrl.href) as { createApp: typeof createApp };
   const errors = vi.spyOn(console, 'error');

@@ -1,4 +1,4 @@
-import ELK from 'elkjs/lib/elk.bundled.js';
+import type { ELK as ElkApi } from 'elkjs/lib/elk-api';
 
 export interface LayoutNodeIn { id: string; width: number; height: number; order?: number }
 export interface LayoutEdgeIn { id: string; source: string; target: string; label: { width: number; height: number } | null }
@@ -13,7 +13,9 @@ export interface LayoutResult {
   edges: Map<string, { segments: Pt[][]; label: (Pt & { width: number; height: number }) | null }>;
 }
 
-const elk = new ELK();
+// ELK весит около мегабайта: загружаем его при первой раскладке, а не вместе с экраном сценариев.
+let elkInstance: Promise<ElkApi> | undefined;
+const loadElk = (): Promise<ElkApi> => (elkInstance ??= import('elkjs/lib/elk.bundled.js').then(({ default: ELK }) => new ELK()));
 
 /** Убирает точки, лежащие на одной прямой, и нулевые отрезки. */
 export function simplify(points: Pt[]): Pt[] {
@@ -55,7 +57,7 @@ export async function layoutStateGraph(nodes: LayoutNodeIn[], edges: LayoutEdgeI
         ]
       : [{ id: e.id, sources: [e.source], targets: [e.target] }],
   );
-  const graph = await elk.layout({
+  const graph = await (await loadElk()).layout({
     id: 'root',
     layoutOptions: {
       'elk.algorithm': 'layered',

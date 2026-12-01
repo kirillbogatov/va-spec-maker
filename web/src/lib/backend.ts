@@ -1,4 +1,6 @@
 import { createApp, DEMO_NAME, ensureDemoBranches, openDb, retainSingleDemoChange, seedDemo, type App, type AppResponse, type Db } from '@va/core';
+import { createBytesCache } from '@/lib/dbCache';
+import { markChanged } from '@/lib/backupReminder';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { DEMO } from '@/lib/demoMode';
 
@@ -92,6 +94,16 @@ if (changes) changes.onmessage = () => listeners.forEach((listener) => listener(
 // Возврат в замороженную вкладку: BroadcastChannel мог не доставить уведомление.
 if (typeof window !== 'undefined') window.addEventListener('focus', () => listeners.forEach((listener) => listener()));
 
+/** Открытая база переиспользуется, пока её байты совпадают с IndexedDB (см. dbCache.ts). */
+const openCache = createBytesCache(
+  async (data) => {
+    const opened = await openDb({ data, locateFile: () => wasmUrl });
+    return { db: opened, app: createApp(opened) };
+  },
+  (value) => value.db.close(),
+);
+const totalChanges = (d: Db): number => Number(d.prepare('SELECT total_changes() AS n').get()?.n ?? 0);
+
 /** Блокировка действует только на чтение → изменение → фиксацию, а не на жизнь вкладки.
  * Все запросы проходят через неё, в том числе запросы из одной вкладки. */
 async function stored<T>(run: () => Promise<T>, save: (result: T) => boolean, committed?: () => void): Promise<T> {
@@ -100,19 +112,28 @@ async function stored<T>(run: () => Promise<T>, save: (result: T) => boolean, co
   try {
     return await navigator.locks.request('va-spec-maker-db', async () => {
       const data = await load();
-      db = await openDb({ data, locateFile: () => wasmUrl });
-      app = createApp(db);
+      ({ db, app } = (await openCache.get(data)).value);
+      // Кэш остаётся, только если база в памяти совпадает с записанной: после сохранения
+      // или если запрос ничего не изменил. Иначе (ошибка, отказ от сохранения после правки) — сброс.
+      let keep = false;
       try {
         if (!data) await seed();
+        const before = totalChanges(db);
         const result = await run();
         if (!data || save(result)) {
-          await idb('readwrite', (s) => s.put(db.serialize(), KEY));
+          const bytes = db.serialize();
+          await idb('readwrite', (s) => s.put(bytes, KEY));
+          openCache.remember(bytes);
+          keep = true;
+          if (data) markChanged();
           changes?.postMessage('changed');
+        } else {
+          keep = totalChanges(db) === before;
         }
         committed?.();
         return result;
       } finally {
-        db.close();
+        if (!keep) openCache.drop();
       }
     });
   } finally {
@@ -159,10 +180,12 @@ export async function initBackend(): Promise<void> {
     if (projects.status < 400) {
       const demoProject = (projects.body as { id: number; name: string }[]).find((project) => project.name === DEMO_NAME);
       if (demoProject) {
-        let changed = await ensureDemoBranches(app, demoProject.id);
+        let changed = false;
         let migrationDone = false;
         try { migrationDone = sessionStorage.getItem(DEMO_CHANGE_MIGRATION_KEY) === 'done'; } catch { /* РЎРµСЃСЃРёСЏ РјРѕР¶РµС‚ Р±С‹С‚СЊ РЅРµРґРѕСЃС‚СѓРїРЅР°. */ }
+        // Ветки v1.1/v1.2 достраиваются только при переходе старой сессии: иначе удалённые автором ветки возвращались бы после перезагрузки.
         if (!migrationDone) {
+          changed = await ensureDemoBranches(app, demoProject.id);
           changed = await retainSingleDemoChange(app, demoProject.id) || changed;
           try { sessionStorage.setItem(DEMO_CHANGE_MIGRATION_KEY, 'done'); } catch { /* РЎРµСЃСЃРёСЏ РјРѕР¶РµС‚ Р±С‹С‚СЊ РЅРµРґРѕСЃС‚СѓРїРЅР°. */ }
         }
@@ -202,6 +225,8 @@ async function refreshDemo(): Promise<void> {
 export interface RequestOptions { expected?: unknown }
 
 export async function request(method: string, url: string, body?: unknown, options?: RequestOptions): Promise<AppResponse> {
+  // Запрос мог прийти раньше, чем AuthGate запустил инициализацию (например, из раннего кода страницы): ждём базу.
+  await ensureBackend();
   const run = async (): Promise<AppResponse> => {
     // Сравниваем именно версию, из которой построен черновик, а не фоновый кэш.
     if (options && 'expected' in options) {

@@ -16,7 +16,7 @@ test('свойства вкладки сохраняют общие предус
   await tablist.getByRole('tab').first().click();
   const name = page.getByLabel('Название вкладки', { exact: true });
   const description = page.getByLabel('Описание вкладки', { exact: true });
-  await expect(name).toHaveCSS('border-top-color', 'rgb(207, 213, 223)');
+  await expect(name).toHaveCSS('border-top-color', 'rgb(128, 138, 158)');
   await expect(description).toHaveCSS('border-top-width', '1px');
   await name.fill('Основная с предусловиями');
   await description.fill('Описание всей вкладки');

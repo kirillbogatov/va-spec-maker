@@ -77,7 +77,7 @@ export function TransitionEdge({ data, markerEnd, selected }: EdgeProps<Edge<Tra
           >
             {data.expanded ? <ExpandedBlock block={data.expanded} /> : <>
             <span className="truncate">{card.title}</span>
-            {card.conds.length > 0 && <span className="shrink-0 font-sans font-normal opacity-80">· {card.conds.length} усл.</span>}
+            {card.conds.length > 0 && <span className="shrink-0 font-sans font-normal">· {card.conds.length} усл.</span>}
             </>}
           </button>
         </EdgeLabelRenderer>

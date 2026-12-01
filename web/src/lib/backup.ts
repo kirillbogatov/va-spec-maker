@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
 import { downloadBlob } from '@/lib/download';
 
-const key = (projectId: number) => `va-backup-${projectId}`;
+import { backupKey as key } from '@/lib/backupReminder';
 
 /** Скачивает проект в JSON и запоминает время копии. */
 export async function backupProject(project: { id: number; name: string }): Promise<void> {

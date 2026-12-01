@@ -87,7 +87,7 @@
     --nav-2: #ffffff;
     --nav-fg: #171c28;
     --nav-muted: #566074;
-    --faint: #6b7589;
+    --faint: #5c667a;
     --background: #ffffff;
     --foreground: #171c28;
     --card: #ffffff;
@@ -96,6 +96,7 @@
     --popover-foreground: #171c28;
     --primary: #2b55e0;
     --primary-foreground: #ffffff;
+    --primary-hover: #2146c4;
     --secondary: #eef0f5;
     --secondary-foreground: #171c28;
     --muted: #eef0f5;
@@ -104,16 +105,16 @@
     --accent-foreground: #2146c4;
     --destructive: #c0302b;
     --destructive-bg: #fbe2e0;
-    --success: #19803f;
+    --success: #167438;
     --success-bg: #ddf2e3;
-    --warning: #a15c00;
+    --warning: #965500;
     --warning-bg: #fcefd2;
     --border: #d1d9e0;
-    --input: #b8c2cc;
+    --input: #808a9e;
     --ring: #2b55e0;
     --int: #2b55e0;
     --int-bg: #e8edfd;
-    --ent: #0b7f74;
+    --ent: #08766b;
     --ent-bg: #ddf3ef;
     --prm: #9a5b00;
     --prm-bg: #fbebcf;
@@ -152,6 +153,7 @@
     --popover-foreground: #e6edf3;
     --primary: #2b55e0;
     --primary-foreground: #ffffff;
+    --primary-hover: #2146c4;
     --secondary: #21262d;
     --secondary-foreground: #e6edf3;
     --muted: #21262d;
@@ -189,10 +191,10 @@
     --sidebar-ring: #86a3ff;
 }
 
-/* React Flow поставляет нелайерные стили, поэтому цвета схемы задаём явно. */
-.dark .react-flow__edge-path.stroke-faint { stroke: var(--faint); }
-.dark .react-flow__edge-path.stroke-brand { stroke: var(--brand); }
-.dark .react-flow__edge-path.stroke-destructive { stroke: var(--destructive); }
+/* React Flow поставляет нелайерные стили (#b1b1b7 — 2,1:1 на белом), поэтому цвета схемы задаём явно в обеих темах. */
+.react-flow__edge-path.stroke-faint { stroke: var(--faint); }
+.react-flow__edge-path.stroke-brand { stroke: var(--brand); }
+.react-flow__edge-path.stroke-destructive { stroke: var(--destructive); }
 
 @layer base {
   * {

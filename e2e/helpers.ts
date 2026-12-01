@@ -5,7 +5,8 @@ export const DEMO = 'Демо: умный дом';
 /** Открывает демо-проект: в демо-режиме вход не нужен, данные живут в сессии вкладки. */
 export async function openDemo(page: Page, route = 'scenarios/1') {
   await page.goto(`/#/p/1/${route}`);
-  await expect(page.getByText(DEMO).first()).toBeVisible();
+  // название проекта на его страницах не выводится: проект загружен, когда в боковой панели появились действия с ветками
+  await expect(page.getByRole('button', { name: 'Действия с ветками' })).toBeVisible();
 }
 
 /** Диалог создания объекта (название и кнопка «Создать»). */
